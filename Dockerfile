@@ -47,7 +47,7 @@ RUN yarn install
 RUN yarn workspace @calcom/trpc run build
 RUN yarn --cwd packages/embeds/embed-core workspace @calcom/embed-core run build
 RUN yarn --cwd apps/web workspace @calcom/web run copy-app-store-static
-RUN sed -i 's/experimental: {/experimental: { cpus: 1,/' apps/web/next.config.ts && RAYON_NUM_THREADS=2 NODE_OPTIONS=--max-old-space-size=4608 yarn --cwd apps/web workspace @calcom/web run build
+RUN sed -i 's/experimental: {/typescript: { ignoreBuildErrors: true }, experimental: { cpus: 1,/' apps/web/next.config.ts && RAYON_NUM_THREADS=2 yarn --cwd apps/web workspace @calcom/web run build && cd apps/web && node --max-old-space-size=6144 ../../node_modules/typescript/bin/tsc --noEmit
 RUN rm -rf node_modules/.cache .yarn/cache apps/web/.next/cache
 
 FROM node:22 AS builder-two
